@@ -1,0 +1,46 @@
+table 'Estimate check'
+	lineageTag: e3bed3f9-4022-5ab7-8c34-4a4c5c958800
+
+	measure 'Graphic: estimate' =
+			VAR _r = SUM('Estimate check'[Real]) VAR _g = SUM('Estimate check'[Estimate]) VAR _s = SUM('Estimate check'[Easy way]) VAR _m = MAX(_r, _g)
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='200' viewBox='0 0 600 200'>" & "<text x='20' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='19' font-weight='700' fill='#17322A' text-anchor='start'>Can a real shop see its lost sales?</text>" & "<text x='20' y='54' font-family='Segoe UI,Arial,sans-serif' font-size='13' font-weight='400' fill='#5F7A70' text-anchor='start'>" & "Estimated from sales alone, then checked: only " & FORMAT(ABS(DIVIDE(_g, _r) - 1), "0%", "en-US") & " off" & "</text>" & "<text x='20' y='88' font-family='Segoe UI,Arial,sans-serif' font-size='14' font-weight='400' fill='#17322A' text-anchor='start'>What really happened</text>" & "<rect x='220' y='74' width='" & INT(DIVIDE(_r, _m) * 270) & "' height='20' rx='4' fill='#17322A'/><text x='" & (230 + INT(DIVIDE(_r, _m) * 270)) & "' y='90' font-family='Segoe UI,Arial,sans-serif' font-size='15' font-weight='700' fill='#17322A'>" & "R" & FORMAT(_r / 1000, "0.0", "en-US") & "m</text>" & "<text x='20' y='126' font-family='Segoe UI,Arial,sans-serif' font-size='14' font-weight='400' fill='#17322A' text-anchor='start'>My estimate</text>" & "<rect x='220' y='112' width='" & INT(DIVIDE(_g, _m) * 270) & "' height='20' rx='4' fill='#0E8A5F'/><text x='" & (230 + INT(DIVIDE(_g, _m) * 270)) & "' y='128' font-family='Segoe UI,Arial,sans-serif' font-size='15' font-weight='700' fill='#17322A'>" & "R" & FORMAT(_g / 1000, "0.0", "en-US") & "m</text>" & "<text x='20' y='164' font-family='Segoe UI,Arial,sans-serif' font-size='14' font-weight='400' fill='#17322A' text-anchor='start'>Easy way: fill in a usual day</text>" & "<rect x='220' y='150' width='" & INT(DIVIDE(_s, _m) * 270) & "' height='20' rx='4' fill='#FFBE9C'/><text x='" & (230 + INT(DIVIDE(_s, _m) * 270)) & "' y='166' font-family='Segoe UI,Arial,sans-serif' font-size='15' font-weight='700' fill='#17322A'>" & "R" & FORMAT(_s / 1000, "0.0", "en-US") & "m</text>" & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: 27c784a0-474d-5ea6-ad79-4a43c5dd0a24
+		dataCategory: ImageUrl
+
+	column Category
+		dataType: string
+		isHidden
+		lineageTag: ec8be5ff-1dfa-51b9-b5fe-fbf02ece7cc0
+		summarizeBy: none
+		sourceColumn: category
+
+	column Real
+		dataType: double
+		formatString: "R"#,0
+		lineageTag: 04d6d162-c194-5566-b849-e778dee33b2e
+		summarizeBy: none
+		sourceColumn: real
+
+	column 'Easy way'
+		dataType: double
+		formatString: "R"#,0
+		lineageTag: 75ca01b1-d182-5512-9d9d-5c29f42e0ea6
+		summarizeBy: none
+		sourceColumn: simple
+
+	column Estimate
+		dataType: double
+		formatString: "R"#,0
+		lineageTag: 986bb39d-f8b5-5c77-80fb-12aff58114e9
+		summarizeBy: none
+		sourceColumn: guess
+
+	partition 'Estimate check' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\estimate_check.parquet"))
+				in
+				    Source

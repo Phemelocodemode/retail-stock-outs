@@ -1,0 +1,38 @@
+table Dates
+	lineageTag: 8360085a-d4c5-5694-94a6-a96c620e95bd
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: ffb68a67-e0a6-5c9a-88fd-7e80013c8062
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Day
+		dataType: int64
+		lineageTag: de74f69b-945d-560e-8a6b-969a33e15960
+		summarizeBy: none
+		sourceColumn: day
+
+	column Month
+		dataType: string
+		lineageTag: 4982b811-0a68-5648-a25b-03970c26cb3c
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'Kind of day'
+		dataType: string
+		lineageTag: 47e98fbe-253e-56cc-b645-5d57ca4fe65a
+		summarizeBy: none
+		sourceColumn: kind
+
+	partition Dates = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dates.parquet"))
+				in
+				    Source

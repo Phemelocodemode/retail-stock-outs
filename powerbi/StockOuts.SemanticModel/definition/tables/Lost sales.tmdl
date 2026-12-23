@@ -1,0 +1,79 @@
+table 'Lost sales'
+	lineageTag: dae72b23-3584-5a1f-a4ca-f76068afcd21
+
+	measure 'Lost by reason a month' = DIVIDE(SUM('Lost sales'[Lost sale]), CALCULATE([Months], ALL(Dates)))
+		formatString: "R"#,0
+		lineageTag: 41e24053-1e76-547d-b97d-e6982ff7bffb
+
+	measure 'Store lost per R100' = 100 * DIVIDE(SUM('Lost sales'[Lost sale]), SUM(Shelves[Wanted]))
+		formatString: 0.0
+		lineageTag: 33457460-fad3-5adb-a426-fccef590ae6e
+
+	measure 'Graphic: street' =
+			VAR _t0 = ADDCOLUMNS(VALUES(Stores[Store]), "@v", [Store lost per R100] + 0, "@n", CALCULATE(MAX(Stores[Code])))
+			VAR _t = ADDCOLUMNS(_t0, "@k", RANKX(_t0, [@v] + VALUE(MID([@n], 2, 2)) / 1000000, , DESC) - 1)
+			VAR _max = MAXX(_t, [@v]) VAR _min = MINX(_t, [@v])
+			VAR _shops = CONCATENATEX(_t,
+			    VAR _x = 36 + MOD([@k], 10) * 81 VAR _y = 92 + INT([@k] / 10) * 120 VAR _h = INT(DIVIDE([@v], _max) * 34)
+			    RETURN "<g transform='translate(" & _x & "," & _y & ")'><use href='#shop'/><rect x='9' y='38' width='38' height='" & _h & "' fill='" & IF([@k] < 5, "#FF6B2C", "#9FB3AA") & "'><animate attributeName='height' from='0' to='" & _h & "' dur='0.8s'/></rect><use href='#" & IF([@k] < 5, "ao", "ag") & "'/>"
+			    & "<text x='28' y='70' font-family='Segoe UI,Arial,sans-serif' font-size='13' font-weight='700' text-anchor='middle' fill='#17322A'>" & FORMAT([@v], "0.0", "en-US") & "</text><text x='38' y='107' font-family='Segoe UI,Arial,sans-serif' font-size='11' text-anchor='middle' fill='#17322A'>" & Stores[Store] & "</text></g>", "", [@k])
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='860' height='480' viewBox='0 0 860 480'>" & "<defs><g id='shop'><rect x='2' y='26' width='72' height='66' fill='#FFFFFF' stroke='#17322A' stroke-width='2'/><rect x='9' y='38' width='38' height='38' fill='#CFE8FF'/><rect x='53' y='38' width='15' height='54' fill='#17322A'/></g><g id='ag'><path d='M0.0,12 h12.67 v14 a6.33,6.33 0 0 1 -12.67,0Z' fill='#0E8A5F' stroke='#0E8A5F'/><path d='M12.7,12 h12.67 v14 a6.33,6.33 0 0 1 -12.67,0Z' fill='#FFFFFF' stroke='#0E8A5F'/><path d='M25.3,12 h12.67 v14 a6.33,6.33 0 0 1 -12.67,0Z' fill='#0E8A5F' stroke='#0E8A5F'/><path d='M38.0,12 h12.67 v14 a6.33,6.33 0 0 1 -12.67,0Z' fill='#FFFFFF' stroke='#0E8A5F'/><path d='M50.7,12 h12.67 v14 a6.33,6.33 0 0 1 -12.67,0Z' fill='#0E8A5F' stroke='#0E8A5F'/><path d='M63.4,12 h12.67 v14 a6.33,6.33 0 0 1 -12.67,0Z' fill='#FFFFFF' stroke='#0E8A5F'/></g><g id='ao'><path d='M0.0,12 h12.67 v14 a6.33,6.33 0 0 1 -12.67,0Z' fill='#FF6B2C' stroke='#FF6B2C'/><path d='M12.7,12 h12.67 v14 a6.33,6.33 0 0 1 -12.67,0Z' fill='#FFFFFF' stroke='#FF6B2C'/><path d='M25.3,12 h12.67 v14 a6.33,6.33 0 0 1 -12.67,0Z' fill='#FF6B2C' stroke='#FF6B2C'/><path d='M38.0,12 h12.67 v14 a6.33,6.33 0 0 1 -12.67,0Z' fill='#FFFFFF' stroke='#FF6B2C'/><path d='M50.7,12 h12.67 v14 a6.33,6.33 0 0 1 -12.67,0Z' fill='#FF6B2C' stroke='#FF6B2C'/><path d='M63.4,12 h12.67 v14 a6.33,6.33 0 0 1 -12.67,0Z' fill='#FFFFFF' stroke='#FF6B2C'/></g></defs>" & "<text x='36' y='50' font-family='Segoe UI,Arial,sans-serif' font-size='30' font-weight='700' fill='#17322A' text-anchor='start'>Is it one bad store?</text>" & "<text x='36' y='78' font-family='Segoe UI,Arial,sans-serif' font-size='14' font-weight='400' fill='#5F7A70' text-anchor='start'>The shutter shows the sales lost, out of every R100 customers wanted to spend. Worst stores first</text>" & _shops & "<text x='36' y='470' font-family='Segoe UI,Arial,sans-serif' font-size='17' font-weight='600' fill='#17322A' text-anchor='start'>" & "The worst store loses R" & FORMAT(_max, "0.0", "en-US") & " per R100 and the best R" & FORMAT(_min, "0.0", "en-US") & ". Every store has the problem." & "</text>" & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: 5cabbc85-f3a2-51ee-891e-7420205b5f8e
+		dataCategory: ImageUrl
+
+	measure 'Graphic: answer' =
+			VAR _all = CALCULATE([Lost by reason a month], ALL('Lost sales'[Reason]))
+			VAR _r = ADDCOLUMNS(ALL('Lost sales'[Reason]), "@s", DIVIDE([Lost by reason a month], _all) + 0)
+			VAR _me = MAXX(FILTER(_r, 'Lost sales'[Reason] = "Month end"), [@s]) VAR _su = MAXX(FILTER(_r, 'Lost sales'[Reason] = "Supplier sent too little"), [@s]) VAR _gr = MAXX(FILTER(_r, 'Lost sales'[Reason] = "Grant week"), [@s])
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='330' viewBox='0 0 360 330'>" & "<path d='M1,1 H359 V319 L352.5,329 L345.0,319 L337.5,329 L330.0,319 L322.5,329 L315.0,319 L307.5,329 L300.0,319 L292.5,329 L285.0,319 L277.5,329 L270.0,319 L262.5,329 L255.0,319 L247.5,329 L240.0,319 L232.5,329 L225.0,319 L217.5,329 L210.0,319 L202.5,329 L195.0,319 L187.5,329 L180.0,319 L172.5,329 L165.0,319 L157.5,329 L150.0,319 L142.5,329 L135.0,319 L127.5,329 L120.0,319 L112.5,329 L105.0,319 L97.5,329 L90.0,319 L82.5,329 L75.0,319 L67.5,329 L60.0,319 L52.5,329 L45.0,319 L37.5,329 L30.0,319 L22.5,329 L15.0,319 L7.5,329 L0.0,319 Z' fill='#FFFDF6' stroke='#D9D3C0' stroke-width='1.5'/>" & "<text x='180' y='44' font-family='Consolas,Courier New,monospace' font-size='20' font-weight='700' fill='#17322A' text-anchor='middle'>SO WHO IS TO BLAME?</text>" & "<path d='M24,62 H336' stroke='#17322A' stroke-dasharray='5 4'/>" & "<text x='24' y='104' font-family='Consolas,Courier New,monospace' font-size='18' font-weight='700' fill='#17322A' text-anchor='start'>THE CALENDAR</text>" & "<text x='336' y='106' font-family='Consolas,Courier New,monospace' font-size='34' font-weight='700' fill='#FF6B2C' text-anchor='end'>" & FORMAT(_me + _gr, "0%", "en-US") & "</text>" & "<text x='24' y='126' font-family='Consolas,Courier New,monospace' font-size='13' font-weight='400' fill='#5F7A70' text-anchor='start'>month end and grant week</text>" & "<text x='24' y='172' font-family='Consolas,Courier New,monospace' font-size='18' font-weight='700' fill='#17322A' text-anchor='start'>THE SUPPLIER</text>" & "<text x='336' y='174' font-family='Consolas,Courier New,monospace' font-size='34' font-weight='700' fill='#FF6B2C' text-anchor='end'>" & FORMAT(_su, "0%", "en-US") & "</text>" & "<text x='24' y='194' font-family='Consolas,Courier New,monospace' font-size='13' font-weight='400' fill='#5F7A70' text-anchor='start'>sent less than we ordered</text>" & "<path d='M24,216 H336' stroke='#17322A' stroke-dasharray='5 4'/>" & "<text x='24' y='246' font-family='Consolas,Courier New,monospace' font-size='14' font-weight='400' fill='#17322A' text-anchor='start'>Better orders plan for paydays.</text>" & "<text x='24' y='268' font-family='Consolas,Courier New,monospace' font-size='14' font-weight='400' fill='#17322A' text-anchor='start'>Short deliveries need a talk</text>" & "<text x='24' y='290' font-family='Consolas,Courier New,monospace' font-size='14' font-weight='400' fill='#17322A' text-anchor='start'>with the supplier.</text>" & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: 8581e9e1-be06-55ce-b191-d59d92eb1438
+		dataCategory: ImageUrl
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 81d0b3e2-4135-5cd8-9b50-393db1bb854b
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Code
+		dataType: string
+		isHidden
+		lineageTag: 155aaa2b-ac11-57d6-ab0b-87a1951fec82
+		summarizeBy: none
+		sourceColumn: store
+
+	column 'Product code'
+		dataType: string
+		isHidden
+		lineageTag: a34f4e26-4a14-5aa5-810b-7ba532e308c9
+		summarizeBy: none
+		sourceColumn: product
+
+	column Reason
+		dataType: string
+		lineageTag: 7802475c-a456-531e-bff1-cc76a2e512be
+		summarizeBy: none
+		sourceColumn: reason
+
+	column 'Lost sale'
+		dataType: double
+		formatString: "R"#,0
+		lineageTag: 5579e42a-2c8d-58dd-8077-daab50eef5e3
+		summarizeBy: none
+		sourceColumn: lost_r
+
+	partition 'Lost sales' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\lost_sales.parquet"))
+				in
+				    Source

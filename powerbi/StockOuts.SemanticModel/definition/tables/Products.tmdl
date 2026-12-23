@@ -1,0 +1,37 @@
+table Products
+	lineageTag: 38bd799a-727a-5620-ad28-080941d6a481
+
+	column 'Product code'
+		dataType: string
+		isKey
+		lineageTag: f7a89fc1-c258-5956-b1fa-9bfaf76fd3a0
+		summarizeBy: none
+		sourceColumn: product
+
+	column Product
+		dataType: string
+		lineageTag: 180eb831-8bd0-562a-9776-4696476e5f5c
+		summarizeBy: none
+		sourceColumn: name
+
+	column Category
+		dataType: string
+		isHidden
+		lineageTag: b7f7f1db-f106-5628-8089-35e71b383c45
+		summarizeBy: none
+		sourceColumn: category
+
+	column Price
+		dataType: double
+		formatString: "R"0.00
+		lineageTag: 7e30e9fd-86c6-51dd-ba52-6bfb84960dd7
+		summarizeBy: none
+		sourceColumn: price
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\products.parquet"))
+				in
+				    Source

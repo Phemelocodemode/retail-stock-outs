@@ -1,0 +1,23 @@
+model Model
+	culture: en-ZA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ZA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Shelves","Lost sales","Ordering","Estimate check","Products","Stores","Categories","Dates","Extra stock","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Shelves
+ref table 'Lost sales'
+ref table Ordering
+ref table 'Estimate check'
+ref table Products
+ref table Stores
+ref table Categories
+ref table Dates
+ref table 'Extra stock'

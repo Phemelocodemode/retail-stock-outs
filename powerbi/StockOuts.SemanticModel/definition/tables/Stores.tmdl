@@ -1,0 +1,23 @@
+table Stores
+	lineageTag: bc212434-70cd-53bc-a2a9-3cfbd57f3ec1
+
+	column Code
+		dataType: string
+		isKey
+		lineageTag: 7c711a5f-ffa0-5dd1-85f6-e1dbd4bded85
+		summarizeBy: none
+		sourceColumn: store
+
+	column Store
+		dataType: string
+		lineageTag: 23dd7adb-bf38-50f9-b3d6-4ada2a8df896
+		summarizeBy: none
+		sourceColumn: town
+
+	partition Stores = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\stores.parquet"))
+				in
+				    Source

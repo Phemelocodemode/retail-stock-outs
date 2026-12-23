@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "StockOuts"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a95cf808-5427-5520-8abe-40b61c1e6f5b"
+  }
+}

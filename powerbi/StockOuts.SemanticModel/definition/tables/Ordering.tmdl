@@ -1,0 +1,120 @@
+table Ordering
+	lineageTag: a6ec5c46-16e2-5a90-9957-c319ac470359
+
+	/// How much extra the smarter orders keep, to be safe
+	measure 'Extra chosen' = SELECTEDVALUE('Extra stock'[Extra], 10)
+		formatString: 0"%"
+		lineageTag: 6874afc8-07be-57dc-8fe6-18fd83eeb132
+
+	measure 'Stock, today' = CALCULATE(SUM(Ordering[Stock value]), Ordering[Rule] = "Today", Ordering[Extra] = 15)
+		formatString: "R"#,0
+		lineageTag: 2f7e245a-9317-56f4-a9ab-2655c2d916d3
+
+	measure 'Stock, smarter' = VAR _e = [Extra chosen] RETURN CALCULATE(SUM(Ordering[Stock value]), Ordering[Rule] = "Smarter", Ordering[Extra] = _e)
+		formatString: "R"#,0
+		lineageTag: 0e7ece76-4eb1-53f4-bae3-ec597c28670f
+
+	measure 'Lost, today' = CALCULATE(SUM(Ordering[Lost a month]), Ordering[Rule] = "Today", Ordering[Extra] = 15)
+		formatString: "R"#,0
+		lineageTag: 69a06859-c614-5f98-99e9-dc4304553871
+
+	measure 'Lost, smarter' = VAR _e = [Extra chosen] RETURN CALCULATE(SUM(Ordering[Lost a month]), Ordering[Rule] = "Smarter", Ordering[Extra] = _e)
+		formatString: "R"#,0
+		lineageTag: b42a7db9-0997-58e9-aa49-876e63a180f8
+
+	measure 'Thrown away, today' = CALCULATE(SUM(Ordering[Thrown away a month]), Ordering[Rule] = "Today", Ordering[Extra] = 15)
+		formatString: "R"#,0
+		lineageTag: bae432fe-fd12-55f5-9969-e73cba346636
+
+	measure 'Thrown away, smarter' = VAR _e = [Extra chosen] RETURN CALCULATE(SUM(Ordering[Thrown away a month]), Ordering[Rule] = "Smarter", Ordering[Extra] = _e)
+		formatString: "R"#,0
+		lineageTag: 55b27ef2-35ee-58bf-ae77-3a50486528b8
+
+	measure 'Graphic: two slips' =
+			VAR _d = [Lost, today] - [Lost, smarter] VAR _s = [Stock, smarter] - [Stock, today]
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='620' height='440' viewBox='0 0 620 440'>" & "<text x='36' y='50' font-family='Segoe UI,Arial,sans-serif' font-size='30' font-weight='700' fill='#17322A' text-anchor='start'>Does the smarter way work?</text>" & "<text x='36' y='78' font-family='Segoe UI,Arial,sans-serif' font-size='14' font-weight='400' fill='#5F7A70' text-anchor='start'>The same customers and the same supplier, replayed August to November 2026</text>" & "<path d='M37,97 H293 V347 L286.4,357 L278.8,347 L271.2,357 L263.6,347 L256.1,357 L248.5,347 L240.9,357 L233.3,347 L225.7,357 L218.1,347 L210.5,357 L202.9,347 L195.4,357 L187.8,347 L180.2,357 L172.6,347 L165.0,357 L157.4,347 L149.8,357 L142.2,347 L134.6,357 L127.1,347 L119.5,357 L111.9,347 L104.3,357 L96.7,347 L89.1,357 L81.5,347 L73.9,357 L66.4,347 L58.8,357 L51.2,347 L43.6,357 L36.0,347 Z' fill='#FFFDF6' stroke='#D9D3C0' stroke-width='1.5'/>" & "<text x='165' y='130' font-family='Consolas,Courier New,monospace' font-size='18' font-weight='700' fill='#17322A' text-anchor='middle'>TODAY</text>" & "<text x='165' y='150' font-family='Consolas,Courier New,monospace' font-size='13' font-weight='400' fill='#5F7A70' text-anchor='middle'>" & "average sales + 15%" & "</text>" & "<path d='M52,164 H278' stroke='#17322A' stroke-dasharray='5 4'/>" & "<text x='52' y='202' font-family='Consolas,Courier New,monospace' font-size='14' font-weight='400' fill='#17322A' text-anchor='start'>LOST SALES</text>" & "<text x='278' y='204' font-family='Consolas,Courier New,monospace' font-size='22' font-weight='700' fill='#FF6B2C' text-anchor='end'>" & "R" & FORMAT([Lost, today] / 1000000, "0.00", "en-US") & "m" & "</text>" & "<text x='52' y='246' font-family='Consolas,Courier New,monospace' font-size='14' font-weight='400' fill='#17322A' text-anchor='start'>STOCK HELD</text>" & "<text x='278' y='248' font-family='Consolas,Courier New,monospace' font-size='18' font-weight='700' fill='#17322A' text-anchor='end'>" & "R" & FORMAT([Stock, today] / 1000000, "0.00", "en-US") & "m" & "</text>" & "<text x='52' y='290' font-family='Consolas,Courier New,monospace' font-size='14' font-weight='400' fill='#17322A' text-anchor='start'>THROWN AWAY</text>" & "<text x='278' y='292' font-family='Consolas,Courier New,monospace' font-size='18' font-weight='700' fill='#17322A' text-anchor='end'>" & "R" & FORMAT([Thrown away, today] / 1000000, "0.00", "en-US") & "m" & "</text>" & "<text x='165' y='324' font-family='Consolas,Courier New,monospace' font-size='11' font-weight='400' fill='#5F7A70' text-anchor='middle'>lost and thrown away: per month</text>" & "<path d='M327,97 H583 V347 L576.4,357 L568.8,347 L561.2,357 L553.6,347 L546.1,357 L538.5,347 L530.9,357 L523.3,347 L515.7,357 L508.1,347 L500.5,357 L492.9,347 L485.4,357 L477.8,347 L470.2,357 L462.6,347 L455.0,357 L447.4,347 L439.8,357 L432.2,347 L424.6,357 L417.1,347 L409.5,357 L401.9,347 L394.3,357 L386.7,347 L379.1,357 L371.5,347 L363.9,357 L356.4,347 L348.8,357 L341.2,347 L333.6,357 L326.0,347 Z' fill='#FFFDF6' stroke='#D9D3C0' stroke-width='1.5'/>" & "<text x='455' y='130' font-family='Consolas,Courier New,monospace' font-size='18' font-weight='700' fill='#17322A' text-anchor='middle'>SMARTER</text>" & "<text x='455' y='150' font-family='Consolas,Courier New,monospace' font-size='13' font-weight='400' fill='#5F7A70' text-anchor='middle'>" & "knows the calendar + " & [Extra chosen] & "%" & "</text>" & "<path d='M342,164 H568' stroke='#17322A' stroke-dasharray='5 4'/>" & "<text x='342' y='202' font-family='Consolas,Courier New,monospace' font-size='14' font-weight='400' fill='#17322A' text-anchor='start'>LOST SALES</text>" & "<text x='568' y='204' font-family='Consolas,Courier New,monospace' font-size='22' font-weight='700' fill='#0E8A5F' text-anchor='end'>" & "R" & FORMAT([Lost, smarter] / 1000000, "0.00", "en-US") & "m" & "</text>" & "<text x='342' y='246' font-family='Consolas,Courier New,monospace' font-size='14' font-weight='400' fill='#17322A' text-anchor='start'>STOCK HELD</text>" & "<text x='568' y='248' font-family='Consolas,Courier New,monospace' font-size='18' font-weight='700' fill='#17322A' text-anchor='end'>" & "R" & FORMAT([Stock, smarter] / 1000000, "0.00", "en-US") & "m" & "</text>" & "<text x='342' y='290' font-family='Consolas,Courier New,monospace' font-size='14' font-weight='400' fill='#17322A' text-anchor='start'>THROWN AWAY</text>" & "<text x='568' y='292' font-family='Consolas,Courier New,monospace' font-size='18' font-weight='700' fill='#17322A' text-anchor='end'>" & "R" & FORMAT([Thrown away, smarter] / 1000000, "0.00", "en-US") & "m" & "</text>" & "<text x='455' y='324' font-family='Consolas,Courier New,monospace' font-size='11' font-weight='400' fill='#5F7A70' text-anchor='middle'>lost and thrown away: per month</text>" & "<text x='36' y='396' font-family='Segoe UI,Arial,sans-serif' font-size='22' font-weight='700' fill='#0E8A5F' text-anchor='start'>" & IF(_d >= 0, "Wins back R", "Loses another R") & FORMAT(ABS(_d) / 1000000, "0.0", "en-US") & " million in sales a month" & "</text>" & "<text x='36' y='422' font-family='Segoe UI,Arial,sans-serif' font-size='16' font-weight='400' fill='#17322A' text-anchor='start'>" & "with R" & FORMAT(ABS(_s) / 1000000, "0.0", "en-US") & " million " & IF(_s <= 0, "less", "more") & " tied up in stock." & "</text>" & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: ac3c6c87-9f5a-5a12-ab9b-482a83e245f6
+		dataCategory: ImageUrl
+
+	measure 'Graphic: curve' =
+			VAR _e = [Extra chosen]
+			VAR _t = ADDCOLUMNS(SUMMARIZE(Ordering, Ordering[Rule], Ordering[Extra]), "@s", CALCULATE(SUM(Ordering[Stock value])), "@l", CALCULATE(SUM(Ordering[Lost a month])))
+			VAR _x0 = MINX(_t, [@s]) * 0.96 VAR _x1 = MAXX(_t, [@s]) * 1.02 VAR _y1 = MAXX(_t, [@l]) * 1.05
+			VAR _p = ADDCOLUMNS(_t, "@x", 60 + INT(DIVIDE([@s] - _x0, _x1 - _x0) * 520), "@y", 300 - INT(DIVIDE([@l], _y1) * 210))
+			VAR _lines = CONCATENATEX(DISTINCT(SELECTCOLUMNS(_p, "r", Ordering[Rule])), VAR _r = [r] RETURN "<polyline fill='none' stroke-width='4' stroke-linejoin='round' stroke='" & IF(_r = "Today", "#FF6B2C", "#0E8A5F") & "' points='" & CONCATENATEX(FILTER(_p, Ordering[Rule] = _r), [@x] & "," & [@y], " ", Ordering[Extra]) & "'/>", "")
+			VAR _dots = CONCATENATEX(_p, VAR _on = (Ordering[Rule] = "Today" && Ordering[Extra] = 15) || (Ordering[Rule] = "Smarter" && Ordering[Extra] = _e) VAR _c = IF(Ordering[Rule] = "Today", "#FF6B2C", "#0E8A5F")
+			    RETURN "<circle cx='" & [@x] & "' cy='" & [@y] & "' r='" & IF(_on, 11, 5) & "' fill='" & IF(_on, _c, "#FFFFFF") & "' stroke='" & _c & "' stroke-width='3'/>" & IF(_on, "<text x='" & ([@x] + IF(Ordering[Rule] = "Today", 18, -18)) & "' y='" & ([@y] + IF(Ordering[Rule] = "Today", -8, 22)) & "' font-family='Segoe UI,Arial,sans-serif' font-size='14' font-weight='700' text-anchor='" & IF(Ordering[Rule] = "Today", "start", "end") & "' fill='" & _c & "'>" & IF(Ordering[Rule] = "Today", "today", "smarter + " & _e & "%") & "</text>", ""), "")
+			VAR _svg = "<svg xmlns='http://www.w3.org/2000/svg' width='620' height='340' viewBox='0 0 620 340'>" & "<text x='24' y='32' font-family='Segoe UI,Arial,sans-serif' font-size='19' font-weight='700' fill='#17322A' text-anchor='start'>The more you stock, the less you lose</text>" & "<text x='24' y='54' font-family='Segoe UI,Arial,sans-serif' font-size='13' font-weight='400' fill='#5F7A70' text-anchor='start'>Each dot is one choice of extra stock. The green line loses less at every level of stock</text>" & "<path d='M60,84 V300 H590' fill='none' stroke='#BFDCCD' stroke-width='2'/>" & _lines & _dots & "<text x='60' y='322' font-family='Segoe UI,Arial,sans-serif' font-size='12' font-weight='400' fill='#5F7A70' text-anchor='start'>less stock</text>" & "<text x='590' y='322' font-family='Segoe UI,Arial,sans-serif' font-size='12' font-weight='400' fill='#5F7A70' text-anchor='end'>more stock</text>" & "<text x='60' y='78' font-family='Segoe UI,Arial,sans-serif' font-size='12' font-weight='400' fill='#5F7A70' text-anchor='start'>more sales lost</text>" & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(_svg, "%", "%25"), "#", "%23")
+		displayFolder: Graphics
+		lineageTag: 43e22be5-571e-5921-9b50-39411016c6de
+		dataCategory: ImageUrl
+
+	column Rule
+		dataType: string
+		lineageTag: 072fc434-2b02-52a3-a2c7-32fe0898fb37
+		summarizeBy: none
+		sourceColumn: rule
+
+	column Extra
+		dataType: int64
+		lineageTag: a17cadbc-1e72-5f8c-ac47-cd17082614cc
+		summarizeBy: none
+		sourceColumn: extra
+
+	column Category
+		dataType: string
+		isHidden
+		lineageTag: e6324b2a-4cc1-5558-adaa-e6f089f3d5bd
+		summarizeBy: none
+		sourceColumn: category
+
+	column 'Stock value'
+		dataType: double
+		formatString: "R"#,0
+		lineageTag: 92802fd0-4657-5e64-84e4-b54b32337314
+		summarizeBy: none
+		sourceColumn: stock_r
+
+	column 'Lost a month'
+		dataType: double
+		formatString: "R"#,0
+		lineageTag: 78d44f1e-3f83-56ca-b4e7-64ab1b211b0a
+		summarizeBy: none
+		sourceColumn: lost_r_month
+
+	column 'Thrown away a month'
+		dataType: double
+		formatString: "R"#,0
+		lineageTag: 06d48daf-752a-5749-b53b-1cf82e9f2072
+		summarizeBy: none
+		sourceColumn: thrown_r_month
+
+	column 'Wanted a month'
+		dataType: double
+		formatString: "R"#,0
+		lineageTag: 20a3ef16-22be-5c83-8abc-f99eef4f4b1c
+		summarizeBy: none
+		sourceColumn: wanted_r_month
+
+	column 'Sold out'
+		dataType: int64
+		lineageTag: 7167e962-4135-5458-b405-ea4318d180a8
+		summarizeBy: none
+		sourceColumn: sold_out
+
+	column 'Shelf days'
+		dataType: int64
+		lineageTag: 307b0a2a-7f64-57b0-ad27-eda0bb6a3f16
+		summarizeBy: none
+		sourceColumn: shelf_days
+
+	partition Ordering = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\ordering.parquet"))
+				in
+				    Source

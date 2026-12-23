@@ -1,0 +1,17 @@
+table 'Extra stock'
+	lineageTag: af79d3b8-8ce1-5464-a26a-6318f11a0de4
+
+	column Extra
+		dataType: int64
+		formatString: 0"%"
+		lineageTag: 429bd251-8d61-52b1-90a0-2c13fe4858c6
+		summarizeBy: none
+		sourceColumn: Extra
+
+	partition 'Extra stock' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Extra = Int64.Type], {{0}, {5}, {10}, {15}, {20}, {25}, {30}})
+				in
+				    Source

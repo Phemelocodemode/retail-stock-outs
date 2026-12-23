@@ -1,0 +1,35 @@
+relationship 7f1877cb-cc1a-50ba-b9c7-48a8ffd7a1eb
+	fromColumn: Shelves.Date
+	toColumn: Dates.Date
+
+relationship bb7bc562-dc84-5cc1-8d62-f20fa941b0d2
+	fromColumn: Shelves.Code
+	toColumn: Stores.Code
+
+relationship 1a69993c-7451-5dea-b905-de3c0f48ab05
+	fromColumn: Shelves.Category
+	toColumn: Categories.Category
+
+relationship a0dc0156-44e5-5643-b5b3-887350b0cf15
+	fromColumn: 'Lost sales'.Date
+	toColumn: Dates.Date
+
+relationship 59f823bd-ba09-54d0-8bd4-62036f235b84
+	fromColumn: 'Lost sales'.Code
+	toColumn: Stores.Code
+
+relationship 1ae1a93c-e9eb-5538-87ce-d34b6089b007
+	fromColumn: 'Lost sales'.'Product code'
+	toColumn: Products.'Product code'
+
+relationship 669b7572-c920-5f8d-bd1f-e7ce2265daca
+	fromColumn: Products.Category
+	toColumn: Categories.Category
+
+relationship d89a47ed-3ba8-533a-b561-63f19d5d271e
+	fromColumn: Ordering.Category
+	toColumn: Categories.Category
+
+relationship 01b9124a-e962-5974-b3f3-f3e0ff211e2d
+	fromColumn: 'Estimate check'.Category
+	toColumn: Categories.Category

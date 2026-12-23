@@ -1,0 +1,25 @@
+table Categories
+	lineageTag: 595d246b-6b77-5ebe-87a4-e8162f058625
+
+	column Category
+		dataType: string
+		isKey
+		lineageTag: b65eb466-d6ed-50bc-9216-6ffb774b2958
+		summarizeBy: none
+		sourceColumn: category
+		sortByColumn: Place
+
+	column Place
+		dataType: int64
+		isHidden
+		lineageTag: 0c908829-5e6f-50a1-b747-fc9d01856f7e
+		summarizeBy: none
+		sourceColumn: place
+
+	partition Categories = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\categories.parquet"))
+				in
+				    Source

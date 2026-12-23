@@ -1,0 +1,82 @@
+{
+  "name": "ShelfTheme",
+  "dataColors": [
+    "#FF6B2C",
+    "#FFBE9C",
+    "#BFDCCD",
+    "#0E8A5F",
+    "#17322A",
+    "#F2B705",
+    "#3B82F6",
+    "#C2185B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#17322A",
+  "foregroundNeutralSecondary": "#5F7A70",
+  "tableAccent": "#0E8A5F",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#17322A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#17322A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 22,
+      "color": "#17322A"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  },
+  "foregroundNeutralTertiary": "#5F7A70",
+  "backgroundLight": "#E6F4EC",
+  "backgroundNeutral": "#BFDCCD"
+}

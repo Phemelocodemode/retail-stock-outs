@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 348.691096963476,
+            "y": 478.36711659740229
+          },
+          "nodeIndex": "Categories",
+          "nodeLineageTag": "595d246b-6b77-5ebe-87a4-e8162f058625",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1096.4503222195776,
+            "y": 87.698509572720127
+          },
+          "nodeIndex": "Dates",
+          "nodeLineageTag": "8360085a-d4c5-5694-94a6-a96c620e95bd",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 406.32706521924888
+          },
+          "nodeIndex": "Estimate check",
+          "nodeLineageTag": "e3bed3f9-4022-5ab7-8c34-4a4c5c958800",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1330.4503222195776,
+            "y": 451.28864743585871
+          },
+          "nodeIndex": "Extra stock",
+          "nodeLineageTag": "af79d3b8-8ce1-5464-a26a-6318f11a0de4",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 964.8365975006285,
+            "y": 313.83896221153731
+          },
+          "nodeIndex": "Lost sales",
+          "nodeLineageTag": "dae72b23-3584-5a1f-a4ca-f76068afcd21",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 179.86603946177877,
+            "y": 656.57729487171741
+          },
+          "nodeIndex": "Ordering",
+          "nodeLineageTag": "a6ec5c46-16e2-5a90-9957-c319ac470359",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 709.95306937951307,
+            "y": 660.02565889791867
+          },
+          "nodeIndex": "Products",
+          "nodeLineageTag": "38bd799a-727a-5620-ad28-080941d6a481",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 602.52528947408518,
+            "y": 128.15552787876902
+          },
+          "nodeIndex": "Shelves",
+          "nodeLineageTag": "e49a7761-4fe8-5e56-895f-2478e573f32d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 812.30500006190948,
+            "y": -50
+          },
+          "nodeIndex": "Stores",
+          "nodeLineageTag": "bc212434-70cd-53bc-a2a9-3cfbd57f3ec1",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
