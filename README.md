@@ -6,7 +6,7 @@ to order instead. It ends in two tools: an **Excel order planner** for a store m
 head office.
 
 **The data is synthetic.** `pipeline/world.py` invents every store, customer and delivery. No real retailer is
-involved. Built with AI assistance (Claude Code).
+involved.
 
 ![Power BI: what is missing from the shelf](docs/report-page-1.png)
 
